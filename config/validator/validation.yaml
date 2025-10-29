@@ -1,0 +1,31 @@
+﻿App\Entity\Measurement:
+    properties:
+        location:
+            - NotNull: { message: 'Location must be selected.', groups: ['Default','create','edit'] }
+
+        date:
+            - NotBlank: { message: 'Date is required.', groups: ['Default','create','edit'] }
+            - Type:
+                  type: \DateTimeInterface
+                  message: 'Invalid date.'
+                  groups: ['Default','create','edit']
+            - LessThanOrEqual:
+                  value: today
+                  message: 'Date cannot be in the future.'
+                  groups: ['Default','create','edit']
+
+        celsius:
+            - NotBlank: { message: 'Temperature is required.', groups: ['Default','create','edit'] }
+            - Type:
+                  type: numeric
+                  message: 'Temperature must be a number.'
+                  groups: ['Default','create','edit']
+            - Regex:
+                  pattern: '^[+-]?\d+$'
+                  message: 'Use plain integer (no scientific notation).'
+                  groups: ['Default','create','edit']
+            - Range:
+                  min: -50
+                  max: 50
+                  notInRangeMessage: 'Temperature must be between -50 and 50°C.'
+                  groups: ['Default','create','edit']

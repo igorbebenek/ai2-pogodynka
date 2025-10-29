@@ -1,0 +1,13 @@
+{% form_theme form 'bootstrap_5_layout.html.twig' %}
+
+{{ form_start(form, { attr: { novalidate: 'novalidate' } }) }}
+{{ form_errors(form) }}
+
+
+    {{ form_row(form.city) }}
+    {{ form_row(form.country) }}
+    {{ form_row(form.latitude) }}
+    {{ form_row(form.longitude) }}
+
+<button class="btn btn-primary">{{ button_label|default('Save') }}</button>
+{{ form_end(form) }}
