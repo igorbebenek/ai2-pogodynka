@@ -1,17 +1,15 @@
 {% extends 'base.html.twig' %}
 
-{# @var location \App\Entity\Location #}
-{# @var weather \App\Entity\Weather #}
-
-{% block title %}Weather in {{ location.city }}, {{ location.country }}{% endblock %}
+{% block title %}Weather in {{ location.city }}{% endblock %}
 
 {% block body %}
     <main>
-        <h1>Weather in {{ location.city }}, {{ location.country }}</h1>
-
+        <h1>Weather in {{ location.city }}</h1>
         <ul>
             {% for measurement in measurements %}
-                <li>{{ measurement.date|date('d.m.Y') }}: {{ measurement.celsius }}&deg;C</li>
+                <li>{{ measurement.date|date('d.m.Y') }}: {{ measurement.celsius }} °C</li>
+            {% else %}
+                <li>No measurements available.</li>
             {% endfor %}
         </ul>
     </main>
