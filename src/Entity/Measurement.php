@@ -41,6 +41,7 @@ class Measurement
         return $this;
     }
 
+
     public function getDate(): ?\DateTime
     {
         return $this->date;
@@ -63,5 +64,12 @@ class Measurement
         $this->celsius = $celsius;
 
         return $this;
+    }
+
+    public function getFahrenheit(): float
+    {
+        $c = (float) $this->celsius;
+
+        return $c * 9 / 5 + 32;
     }
 }
