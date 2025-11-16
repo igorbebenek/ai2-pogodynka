@@ -22,7 +22,6 @@ final class WeatherApiController extends AbstractController
     ): Response {
         $measurements = $weatherUtil->getWeatherForCountryAndCity($country, $city);
 
-        // 🟡 TRYB TWIG
         if ($twig) {
             if ($format === 'csv') {
                 return $this->render('weather_api/index.csv.twig', [
@@ -62,7 +61,6 @@ final class WeatherApiController extends AbstractController
         }
 
 
-        // 🔵 TRYB RĘCZNY – JSON
         $measurementsArray = array_map(
             fn(Measurement $m) => [
                 'date'       => $m->getDate()->format('Y-m-d'),
