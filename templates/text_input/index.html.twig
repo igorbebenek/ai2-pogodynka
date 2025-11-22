@@ -1,0 +1,20 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Formularz tekstowy{% endblock %}
+
+{% block body %}
+    <h1>Formularz tekstowy</h1>
+
+    {{ form_start(form) }}
+    {{ form_row(form.text) }}
+    <button class="btn">Submit</button>
+    {{ form_end(form) }}
+
+    {% if data %}
+        <h2>Escaped (safe):</h2>
+        <p>{{ data }}</p>
+
+        <h2>Raw (unsafe):</h2>
+        <p>{{ data|raw }}</p>
+    {% endif %}
+{% endblock %}

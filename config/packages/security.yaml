@@ -40,6 +40,10 @@ security:
             logout:
                 path: app_logout
                 target: app_login
+            login_throttling:
+                max_attempts: 3
+                interval: '1 minute'
+
 
     access_control:
         - { path: ^/login, roles: PUBLIC_ACCESS }
